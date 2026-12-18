@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>戦国 ― 全国統一への道 v25 〜タイトル画面を作り直した版〜</title>
+<title>戦国 ― 全国統一への道 v26 〜横向きの案内を直した版〜</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -17,7 +17,7 @@
   .mbtn:active{background:rgba(255,160,60,0.5);}
   @media (pointer: coarse){ #hint{display:none;} }
   /* v24: 縦持ちのときだけ「横向きに」の案内を出す */
-  #rotTip{display:none;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;background:rgba(20,22,40,.92);color:#ffe8c0;border:1px solid #a88;border-radius:12px;padding:10px 16px;font-size:14px;white-space:nowrap;font-family:sans-serif;}
+  #rotTip{display:none;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;background:rgba(20,22,40,.92);color:#ffe8c0;border:1px solid #a88;border-radius:12px;padding:10px 16px;font-size:14px;white-space:normal;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;text-align:center;font-family:sans-serif;}
   @media (pointer: coarse) and (orientation: portrait){ #rotTip{display:block;} }
 </style>
 </head>
@@ -1338,7 +1338,7 @@ function renderTitle(){
   // 始め方（小さく）
   ctx.textAlign='center';
   ctx.fillStyle='rgba(255,217,138,'+(0.70+0.30*Math.sin(t*3.2)).toFixed(2)+')'; ctx.font='bold 14px '+TT_GOT; ctx.fillText('▶ 大名をクリックで開始', cx, 612);
-  ctx.fillStyle='#7d7466'; ctx.font='11px '+TT_GOT; ctx.fillText('信長の野望風 戦国シミュレーション v25　／　M 音　R 最初から', cx, 630);
+  ctx.fillStyle='#7d7466'; ctx.font='11px '+TT_GOT; ctx.fillText('信長の野望風 戦国シミュレーション v26　／　M 音　R 最初から', cx, 630);
 }
 function drawEnvoy(){ const e=G.envoy, t=clock()-e.t0;
   ctx.fillStyle='rgba(0,0,0,0.6)'; ctx.fillRect(0,0,W,H);
